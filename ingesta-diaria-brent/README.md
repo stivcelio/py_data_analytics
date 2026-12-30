@@ -11,26 +11,21 @@ Carga **incremental e idempotente** del precio diario del petróleo Brent: marca
 ## Arquitectura
 
 ```mermaid
-flowchart TB
-  subgraph origen [Origen]
-    A[CSV Brent<br/>10.047 días desde 1987]
+flowchart LR
+  A[CSV Brent<br/>10.047 días] --> B[descargar]
+  B --> C[leer]
+  subgraph inc [Carga incremental]
+    direction TB
+    D[marca de agua] --> E[ventana -7d] --> F[validar] --> G[upsert]
   end
-  subgraph extraccion [Extracción]
-    B[descargar<br/>escritura atómica]
-    C[leer<br/>valida estructura]
-  end
-  subgraph carga [Carga incremental]
-    D[marca de agua<br/>MAX fecha]
-    E[ventana<br/>marca - 7 días]
-    F[validar<br/>BLOQUEAR / REVISAR]
-    G[upsert<br/>ON CONFLICT]
-  end
-  subgraph almacen [DuckDB]
+  C --> D
+  subgraph db [DuckDB]
+    direction TB
     H[(precios_brent)]
     I[(ejecuciones)]
     J[(alertas_calidad)]
   end
-  A --> B --> C --> D --> E --> F --> G --> H
+  G --> H
   G --> I
   F --> J
 ```
