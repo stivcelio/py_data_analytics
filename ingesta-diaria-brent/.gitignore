@@ -1,0 +1,10 @@
+# Datos y base: se regeneran ejecutando el pipeline
+datos/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
