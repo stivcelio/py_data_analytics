@@ -91,3 +91,5 @@ CREATE TABLE IF NOT EXISTS alertas_calidad (
     detalle       VARCHAR   NOT NULL,
     creado_en     TIMESTAMP NOT NULL
 );
+
+-- Proyecto: ingesta diaria del Brent. Ver README.md

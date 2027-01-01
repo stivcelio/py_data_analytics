@@ -130,3 +130,5 @@ LEFT JOIN precios_brent p USING (fecha)
 WHERE p.fecha IS NULL
   AND DAYOFWEEK(c.fecha) BETWEEN 1 AND 5   -- lunes a viernes
 ORDER BY c.fecha DESC;
+
+-- Proyecto: ingesta diaria del Brent. Ver README.md
