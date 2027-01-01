@@ -1,0 +1,4 @@
+# GitHub clasifica los .sql como datos y los deja fuera de las
+# estadisticas del repositorio. Esto los cuenta como lenguaje.
+*.sql linguist-detectable=true
+*.sql linguist-language=SQL
